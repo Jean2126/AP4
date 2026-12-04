@@ -13,9 +13,14 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
       - run: cp .env.example .env
       - run: composer install --no-interaction --prefer-dist
       - run: php artisan key:generate
+      - run: npm ci
+      - run: npm run build
       - run: php artisan test
 
   deploy:
