@@ -10,4 +10,4 @@ ENV WEB_DOCUMENT_ROOT=/app/public
 WORKDIR /app
 COPY . .
 COPY --from=assets /app/public/build ./public/build
-RUN composer install --no-dev --optimize-autoloader --no-interaction \ && chown -R application:application storage bootstrap/cache
+RUN composer install --no-dev --optimize-autoloader --no-interaction && chown -R application:application storage bootstrap/cache
