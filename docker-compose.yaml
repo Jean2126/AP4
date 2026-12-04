@@ -1,0 +1,8 @@
+name: laravel-ci
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    env_file: .env.production
