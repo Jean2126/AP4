@@ -12,7 +12,21 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Nunito Sans Variable', ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                fond: 'var(--fond)',
+                surface: 'var(--surface)',
+                texte: { DEFAULT: 'var(--texte)', doux: 'var(--texte-doux)' },
+                titre: 'var(--titre)',
+                bordure: 'var(--bordure)',
+                selection: 'var(--selection)',
+                corail: 'var(--corail)',
+                accent: {
+                    DEFAULT: 'var(--corail-action)',
+                    survol: 'var(--accent-survol)',
+                    texte: 'var(--accent-texte)',
+                },
             },
         },
     },

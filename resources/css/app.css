@@ -1,3 +1,47 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    /* Couleurs de la charte */
+    --sauge-fonce: #2F4A3C;
+    --sauge-clair: #C9D9C3;
+    --corail: #E07A5F;
+    --corail-action: #B9472E;
+    --creme: #FAF6EF;
+
+    /* Rôles utilisés dans les pages (thème clair) */
+    --fond: var(--creme);
+    --surface: #FFFFFF;
+    --texte: #1F2B24;
+    --texte-doux: #5B6B61;
+    --titre: var(--sauge-fonce);
+    --bordure: #7B8D81;
+    --selection: var(--sauge-clair);
+    --accent-survol: #9E3A24;
+    --accent-texte: #FFFFFF;
+}
+
+:root {
+    color-scheme: light;
+}
+
+:root[data-theme="sombre"] {
+    color-scheme: dark;
+
+    --fond: #141D18;
+    --surface: #1D2A22;
+    --texte: #FAF6EF;
+    --texte-doux: #A9B8AF;
+    --titre: #C9D9C3;
+    --bordure: #5F7D6B;
+    --selection: #2F4A3C;
+    --corail-action: #E07A5F;
+    --accent-survol: #EC8F76;
+    --accent-texte: #1F2B24;
+}
+
+/* Icône du bouton : soleil en sombre, lune en clair */
+.icone-soleil { display: none; }
+:root[data-theme="sombre"] .icone-soleil { display: inline; }
+:root[data-theme="sombre"] .icone-lune { display: none; }

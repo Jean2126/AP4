@@ -1,4 +1,4 @@
-
+import '@fontsource-variable/nunito-sans';
 
 import Alpine from 'alpinejs';
 
