@@ -1,11 +1,17 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AnnonceController;
+use App\Http\Controllers\CreditController;
+use App\Http\Controllers\MesAnnoncesController;
+use App\Http\Controllers\MessageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('home');
+})->name('home');
+
+
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -16,17 +22,16 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    $pages = [
-        'annonces.index'     => ['/annonces', 'Annonces'],
-        'annonces.create'    => ['/annonces/nouvelle', 'Nouvelle annonce'],
-        'mes-annonces.index' => ['/mes-annonces', 'Mes annonces'],
-        'messages.index'     => ['/messages', 'Messages'],
-        'credits.index'      => ['/credits', 'Mes crédits'],
-    ];
+    Route::get('/annonces', [AnnonceController::class, 'index'])->name('annonces.index');
+    Route::get('/annonces/nouvelle', [AnnonceController::class, 'create'])->name('annonces.create');
 
-    foreach ($pages as $nom => [$url, $titre]) {
-        Route::get($url, fn () => view('home', ['titre' => $titre]))->name($nom);
-    }
+    Route::get('/mes-annonces', [MesAnnoncesController::class, 'index'])->name('mes-annonces.index');
+    Route::get('/messages', [MessageController::class, 'index'])->name('messages.index');
+    Route::get('/credits', [CreditController::class, 'index'])->name('credits.index');
+
+    
+
+
 });
 
 require __DIR__.'/auth.php';
