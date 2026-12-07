@@ -15,6 +15,9 @@ export default {
                 sans: ['Nunito Sans Variable', ...defaultTheme.fontFamily.sans],
             },
             colors: {
+                erreur: 'var(--erreur)',
+                avertissement: 'var(--avertissement)',
+                succes: 'var(--succes)',
                 fond: 'var(--fond)',
                 surface: 'var(--surface)',
                 texte: { DEFAULT: 'var(--texte)', doux: 'var(--texte-doux)' },
@@ -26,6 +29,7 @@ export default {
                     DEFAULT: 'var(--corail-action)',
                     survol: 'var(--accent-survol)',
                     texte: 'var(--accent-texte)',
+                    
                 },
             },
         },

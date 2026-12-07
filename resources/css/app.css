@@ -20,6 +20,9 @@
     --selection: var(--sauge-clair);
     --accent-survol: #9E3A24;
     --accent-texte: #FFFFFF;
+    --erreur: #A32216;
+    --avertissement: #FFC107;
+    --succes: #28A745;
 }
 
 :root {
@@ -39,6 +42,9 @@
     --corail-action: #E07A5F;
     --accent-survol: #EC8F76;
     --accent-texte: #1F2B24;
+    --erreur: #F4A99A;
+    --avertissement: #FFC107;
+    --succes: #28A745;
 }
 
 /* Icône du bouton : soleil en sombre, lune en clair */

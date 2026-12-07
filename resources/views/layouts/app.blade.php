@@ -11,13 +11,15 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-fond text-texte">
+        <body class="font-sans antialiased">
+        <div class="flex min-h-screen flex-col bg-fond text-texte">
             @include('layouts.navigation')
 
-            <main>
+            <main class="flex-1">
                 {{ $slot }}
             </main>
+
+            @include('layouts.footer')
         </div>
     </body>
 </html>
